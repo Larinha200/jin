@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Chamada</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+    <h1>📋 Lista de Chamada</h1>
+
+    <form action="/add" method="post">
+        <input type="text" name="nome" placeholder="Digite um nome..." required>
+        <button type="submit">Adicionar</button>
+    </form>
+
+    <ul>
+        {% for chave, valor in pessoas.items() %}
+        <li>{{ valor }}</li>
+        {% endfor %}
+    </ul>
+</div>
+
+</body>
+</html>
